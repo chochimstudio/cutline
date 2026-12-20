@@ -14,3 +14,11 @@ class CaptionsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CaptionParticleTest(unittest.TestCase):
+    def test_wrap_keeps_spaced_particle_with_preceding_word(self):
+        self.assertEqual(wrap_korean("오늘 날씨 는 좋습니다", max_chars=5), "오늘\n날씨 는 좋습니다")
+
+    def test_wrap_can_use_one_extra_character_for_a_particle(self):
+        self.assertEqual(wrap_korean("대한민국 은", max_chars=5), "대한민국 은")
