@@ -1,18 +1,26 @@
-# Cutline ✂️
+<div align="center">
 
-**한국어 말하기 영상의 무음·추임새를 찾아, 편집자가 검수할 수 있는 러프컷을 만드는 로컬 오픈소스 도구입니다.**
+# ✂️ Cutline
 
-**Reviewable rough cuts for Korean talking-head videos — silence/filler candidates with reasons and confidence, not a forced final cut.**
+**컷은 후보로, 결정은 편집자가.**
+
+한국어 말하기 영상의 무음·추임새를 찾아 이유와 신뢰도를 붙여 보여주는<br>
+검수 가능한 러프컷 도구. 전부 로컬에서 실행됩니다.
+
+*Reviewable rough cuts for Korean talking-head videos — silence/filler candidates
+with reasons and confidence, not a forced final cut.*
 
 [![CI](https://github.com/chochimstudio/cutline/actions/workflows/ci.yml/badge.svg)](https://github.com/chochimstudio/cutline/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-
-> AI가 완성본을 강요하지 않습니다. 편집자가 승인할 수 있는 러프컷을 만듭니다.
+[![License: MIT](https://img.shields.io/badge/License-MIT-ff4d2e?style=flat-square)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-111113?style=flat-square)](https://www.python.org/)
+[![Release](https://img.shields.io/github/v/release/chochimstudio/cutline?style=flat-square&color=111113)](https://github.com/chochimstudio/cutline/releases)
 
 ![Cutline 데모](docs/assets/demo.gif)
 
-합성 데모 영상(20초, 무음 3구간) 기준 **20.0초 → 14.9초, 5.1초(25%) 절약**. 아래 [30초 퀵스타트](#30초-퀵스타트)로 직접 재현할 수 있습니다.
+합성 데모(20초, 무음 3구간) 기준 **20.0초 → 14.9초 · 5.1초(25%) 절약** —
+[30초 퀵스타트](#30초-퀵스타트)로 직접 재현할 수 있습니다.
+
+</div>
 
 ## 왜 Cutline인가요?
 
