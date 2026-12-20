@@ -15,9 +15,12 @@ from .probe import CutlineError, MediaInfo, require_tool
 
 # Korean filler words. These are only ever *candidates* (enabled=False):
 # 그/저/뭐 etc. often carry meaning, so a human decides.
-FILLERS = {"어", "음", "으음", "그", "저", "뭐", "있잖아", "뭐랄까", "그러니까", "아니"}
+FILLERS = {
+    "어", "음", "으음", "으으음", "그", "저", "뭐", "있잖아", "뭐랄까",
+    "그러니까", "그니까", "그러니깐", "아니",
+}
 # High-confidence fillers that rarely carry meaning on their own.
-STRONG_FILLERS = {"어", "음", "으음", "뭐랄까", "있잖아"}
+STRONG_FILLERS = {"어", "음", "으음", "으으음", "뭐랄까", "있잖아"}
 
 _SILENCE_START = re.compile(r"silence_start:\s*([0-9.]+)")
 _SILENCE_END = re.compile(r"silence_end:\s*([0-9.]+)")
