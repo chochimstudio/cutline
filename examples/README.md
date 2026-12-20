@@ -1,3 +1,12 @@
 # Examples
 
-공개 라이선스 샘플 영상과 실행 예시를 이곳에 추가합니다. 실제 사용자 영상은 커밋하지 않습니다.
+실제 사용자 영상은 커밋하지 않습니다. 대신 합성 데모 영상을 생성해 재현합니다.
+
+```bash
+python examples/make_demo.py demo.mp4
+cutline roughcut demo.mp4 --no-transcribe --out demo-out
+```
+
+기대 결과 (lecture 프리셋): 컷 후보 3개, 20.0초 → 14.9초 (5.1초 절약).
+`demo-out/`에 plan.json, report.html, preview.mp4,
+timeline-premiere.xml, timeline-resolve.fcpxml이 생성됩니다.

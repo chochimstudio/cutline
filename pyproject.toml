@@ -10,14 +10,31 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [{name = "Cutline contributors"}]
+keywords = ["video-editing", "korean", "subtitles", "whisper", "rough-cut", "silence-removal"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Korean",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video :: Non-Linear Editor",
+]
 dependencies = []
 
 [project.optional-dependencies]
 transcribe = ["faster-whisper>=1.2"]
+timeline = ["auto-editor>=29"]
+all = ["faster-whisper>=1.2", "auto-editor>=29"]
 dev = []
 
 [project.scripts]
 cutline = "cutline.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/chochimstudio/cutline"
+Repository = "https://github.com/chochimstudio/cutline"
+Issues = "https://github.com/chochimstudio/cutline/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
