@@ -1,0 +1,17 @@
+name: 기능 제안
+description: 편집 흐름에서 필요한 기능을 제안해주세요
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 해결하려는 문제
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 제안
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: 버그 신고
+description: 재현 가능한 문제를 알려주세요
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 문제 요약
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법
+      description: 실행 명령과 입력 영상 특성을 적어주세요. 원본 영상은 올리지 마세요.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 환경
+      placeholder: Windows 11, Python 3.12, FFmpeg 8.x, Premiere/Resolve 버전
