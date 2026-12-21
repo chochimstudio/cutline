@@ -11,7 +11,14 @@ from .plan import CutPlan
 
 def wrap_korean(text: str, max_chars: int = 18, max_lines: int = 2) -> str:
     """Wrap Korean caption text by eojeol without splitting words."""
-    words = text.strip().split()
+    # Keep common detached Korean particles with the preceding eojeol.
+    particles = {"은", "는", "이", "가", "을", "를", "의", "와", "과", "도", "만", "에", "에서", "으로"}
+    words: list[str] = []
+    for word in text.split():
+        if words and word in particles:
+            words[-1] += " " + word
+        else:
+            words.append(word)
     if not words:
         return ""
     lines: list[str] = []
