@@ -63,6 +63,24 @@ class DetectTest(unittest.TestCase):
         fillers = [s for s in plan.segments if s.reason == "filler"]
         self.assertEqual(len(fillers), 2)
 
+    def test_colloquial_filler_variants_are_disabled_candidates(self):
+        words = [
+            {"text": text, "start_sec": i, "end_sec": i + 0.2}
+            for i, text in enumerate(("으으음…", "그니까,", "그러니깐"))
+        ]
+        candidates = filler_candidates(words)
+        self.assertEqual(
+            [(c.transcript, c.confidence, c.enabled) for c in candidates],
+            [("으으음", 0.75, False), ("그니까", 0.45, False), ("그러니깐", 0.45, False)],
+        )
+
+    def test_filler_matching_ignores_meaningful_words_and_near_matches(self):
+        words = [
+            {"text": text, "start_sec": i, "end_sec": i + 0.2}
+            for i, text in enumerate(("사실", "약간", "진짜", "그니까요"))
+        ]
+        self.assertEqual(filler_candidates(words), [])
+
     def test_plan_json_round_trip(self):
         words = [{"text": "안녕", "start_sec": 0.1, "end_sec": 0.5,
                   "probability": 0.9}]
